@@ -206,9 +206,10 @@
         text-align: center;
       }
       .lead {
-        font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+        font-size: clamp(1.2rem, 1.3vw, 1.45rem);
         line-height: 1.42;
         letter-spacing: -0.01em;
+        white-space: nowrap;
       }
       .intro__body {
         max-width: 52ch;
@@ -522,6 +523,9 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 820px) {
+        .lead {
+          white-space: normal;
+        }
         .hero {
           padding: 110px 24px 56px;
         }
