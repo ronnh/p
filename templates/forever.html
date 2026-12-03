@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forever — a little something for you</title>
+    <meta name="description" content="A small website, a big question." />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="apple-touch-icon" href="../assets/icon-180.png" />
+    <meta name="theme-color" content="#a8472f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Proposal" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+      /* ============================================================
+         TEMPLATE 01 — FOREVER
+         Warm ivory, elegant serif, slow and classic.
+         Edit the words in the <body>; the colours live here.
+         ============================================================ */
+      :root {
+        --ivory: #fbf6ef;
+        --ink: #2e2419;
+        --muted: #7c6a56;
+        --accent: #a8472f;
+        --accent-deep: #8f3d2c;
+        --blush: #f1ddd2;
+        --gold: #80602f;
+        --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      html {
+        background: var(--ivory);
+      }
+
+      body {
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 18px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+      .narrow {
+        max-width: 720px;
+      }
+      .center {
+        text-align: center;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        margin: 0;
+      }
+
+      p {
+        margin: 0 0 1.1em;
+      }
+
+      .eyebrow {
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 18px;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+        margin: 0 0 40px;
+      }
+
+      .back {
+        position: fixed;
+        top: max(16px, env(safe-area-inset-top));
+        left: max(16px, env(safe-area-inset-left));
+        z-index: 60;
+        padding: 9px 15px;
+        border-radius: 999px;
+        background: rgba(251, 246, 239, 0.86);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 8px 24px -12px rgba(46, 36, 25, 0.4);
+      }
+      .back:hover {
+        background: #fff;
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: end start;
+        overflow: hidden;
+        padding: 120px clamp(24px, 6vw, 96px) 72px;
+        text-align: left;
+        color: #fff;
+        isolation: isolate;
+      }
+      .hero__media,
+      .hero__media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hero__media img {
+        object-fit: cover;
+        object-position: 50% 40%;
+        animation: heroZoom 20s ease-out both;
+      }
+      @keyframes heroZoom {
+        from {
+          transform: scale(1.08);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .hero__veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(35, 24, 14, 0.42) 0%, rgba(35, 24, 14, 0) 58%),
+          linear-gradient(
+            180deg,
+            rgba(35, 24, 14, 0.3) 0%,
+            rgba(35, 24, 14, 0.02) 36%,
+            rgba(35, 24, 14, 0.78) 100%
+          );
+      }
+      .hero__inner {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 7.4vw, 5.6rem);
+        text-shadow: 0 2px 34px rgba(0, 0, 0, 0.3);
+      }
+      .hero .eyebrow {
+        color: #f6e7dc;
+      }
+      .hero__sub {
+        max-width: 34ch;
+        margin: 24px 0 40px;
+        font-family: var(--sans);
+        font-size: clamp(0.94rem, 1.6vw, 1.06rem);
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .scroll {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.9;
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      .scroll__line {
+        width: 1px;
+        height: 46px;
+        background: linear-gradient(#fff, transparent);
+        animation: scrollPulse 2.4s ease-in-out infinite;
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scaleY(0.6);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1);
+        }
+      }
+
+      /* ---------- intro ---------- */
+      .intro {
+        padding: clamp(80px, 12vw, 140px) 0 40px;
+        text-align: center;
+      }
+      .lead {
+        font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+        line-height: 1.42;
+        letter-spacing: -0.01em;
+      }
+      .intro__body {
+        max-width: 52ch;
+        margin-inline: auto;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.98rem;
+        line-height: 1.8;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 34px;
+        color: var(--accent);
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        width: min(120px, 20vw);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      }
+      .divider span {
+        font-size: 0.9rem;
+      }
+
+      /* ---------- moments ---------- */
+      .moments {
+        padding: clamp(40px, 8vw, 90px) 0;
+      }
+      .moment {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        width: min(1060px, calc(100% - 48px));
+        margin: 0 auto clamp(56px, 9vw, 110px);
+      }
+      .moment:nth-child(even) .moment__media {
+        order: 2;
+      }
+      .moment__media {
+        position: relative;
+        overflow: hidden;
+        border-radius: 4px;
+        box-shadow: 0 30px 70px -34px rgba(46, 36, 25, 0.5);
+        background: var(--blush);
+      }
+      .moment__media img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .moment:hover .moment__media img {
+        transform: scale(1.04);
+      }
+      .moment__year {
+        margin-bottom: 14px;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .moment h3 {
+        font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+        margin-bottom: 16px;
+      }
+      .moment p {
+        max-width: 40ch;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.98rem;
+        line-height: 1.75;
+      }
+
+      /* ---------- quote band ---------- */
+      .quote-band {
+        position: relative;
+        min-height: 70vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 100px 24px;
+        text-align: center;
+        color: #fff;
+      }
+      .quote-band img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 32%;
+      }
+      .quote-band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(30, 20, 12, 0.52);
+      }
+      .quote-band blockquote {
+        position: relative;
+        z-index: 1;
+        max-width: 820px;
+        margin: 0;
+        font-size: clamp(1.6rem, 4vw, 3rem);
+        font-style: italic;
+        line-height: 1.28;
+      }
+      .quote-band cite {
+        display: block;
+        margin-top: 26px;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-style: normal;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* ---------- gallery ---------- */
+      .gallery {
+        padding: clamp(80px, 12vw, 140px) 0;
+      }
+      .grid {
+        columns: 3;
+        column-gap: 16px;
+      }
+      .grid figure {
+        position: relative;
+        overflow: hidden;
+        break-inside: avoid;
+        margin: 0 0 16px;
+        border-radius: 3px;
+        background: var(--blush);
+      }
+      .grid img {
+        width: 100%;
+        height: auto;
+        transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .grid figure:hover img {
+        transform: scale(1.05);
+      }
+      .grid figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 40px 16px 14px;
+        background: linear-gradient(transparent, rgba(20, 14, 8, 0.72));
+        color: #fff;
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .grid figure:hover figcaption {
+        opacity: 1;
+      }
+
+      /* ---------- the question ---------- */
+      .ask {
+        padding: clamp(90px, 14vw, 160px) 0;
+        text-align: center;
+        background: radial-gradient(1200px 500px at 50% 0%, #f8e8dd 0%, transparent 62%),
+          var(--ivory);
+      }
+      .ask__title {
+        margin: 8px 0 28px;
+        font-size: clamp(3.2rem, 11vw, 7.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      .ask__title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .ask__sub {
+        max-width: 44ch;
+        margin: 0 auto 44px;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 1rem;
+      }
+      .ask__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 999px;
+        padding: 18px 34px;
+        font-family: var(--sans);
+        font-size: 0.95rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s,
+          background 0.25s, color 0.25s;
+      }
+      .btn--yes {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 16px 34px -14px rgba(180, 85, 63, 0.8);
+      }
+      .btn--yes:hover {
+        background: var(--accent-deep);
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px -14px rgba(180, 85, 63, 0.9);
+      }
+      .btn--no {
+        border: 1px solid rgba(46, 36, 25, 0.18);
+        background: transparent;
+        padding: 15px 24px;
+        color: var(--muted);
+        transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.4s ease;
+      }
+      .btn--no:hover {
+        border-color: rgba(46, 36, 25, 0.42);
+      }
+      .ask__note {
+        min-height: 1.2em;
+        margin-top: 22px;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.8rem;
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        padding: 40px 24px 60px;
+        text-align: center;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      footer .heart {
+        color: var(--accent);
+      }
+
+      /* ---------- celebration ---------- */
+      .celebration {
+        background: rgba(46, 36, 25, 0.55);
+        -webkit-backdrop-filter: blur(7px);
+        backdrop-filter: blur(7px);
+      }
+      .celebration__card {
+        position: relative;
+        max-width: 540px;
+        padding: clamp(36px, 6vw, 60px);
+        border-radius: 20px;
+        background: var(--ivory);
+        text-align: center;
+        box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+      }
+      .celebration.is-open .celebration__card {
+        opacity: 1;
+        transform: none;
+      }
+      .celebration__eyebrow {
+        margin-bottom: 14px;
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .celebration h2 {
+        margin-bottom: 16px;
+        font-size: clamp(2.4rem, 7vw, 4rem);
+      }
+      .celebration p {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.98rem;
+      }
+      .celebration__hearts {
+        margin: 8px 0 26px;
+        color: var(--accent);
+        font-size: 1.1rem;
+        letter-spacing: 0.4em;
+      }
+      .celebration__close {
+        position: absolute;
+        top: max(14px, env(safe-area-inset-top));
+        right: max(18px, env(safe-area-inset-right));
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 820px) {
+        .hero {
+          padding: 110px 24px 56px;
+        }
+        .moment {
+          grid-template-columns: 1fr;
+          width: calc(100% - 40px);
+        }
+        .moment:nth-child(even) .moment__media {
+          order: 0;
+        }
+        .moment__media img {
+          aspect-ratio: 4 / 3;
+        }
+        .grid {
+          columns: 2;
+        }
+      }
+      @media (max-width: 520px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+      }
+      @media (max-width: 360px) {
+        .grid {
+          columns: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero__media img,
+        .scroll__line {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="../index.html">← All templates</a>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="hero__media">
+        <img src="../assets/photos/hero-field.jpg" alt="The two of us standing close in a field of yellow flowers" />
+      </div>
+      <div class="hero__veil"></div>
+      <div class="hero__inner">
+        <p class="eyebrow">Our story, so far</p>
+        <h1>Every day with you<br />feels like home.</h1>
+        <p class="hero__sub">
+          A little something I made, because some things are too big for a text message.
+        </p>
+        <a class="scroll" href="#story">
+          <span>Our story</span>
+          <span class="scroll__line"></span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ INTRO ============ -->
+      <section class="intro" id="story">
+        <div class="wrap narrow">
+          <p class="eyebrow center">Once upon a time</p>
+          <p class="lead">
+            Somewhere between a first hello and a thousand ordinary Tuesdays, you became my
+            favourite part of every single day.
+          </p>
+          <p class="intro__body">
+            I'm not great with speeches. So I built this instead — a small place to keep the moments
+            that made me sure. Scroll slowly. This one's for you.
+          </p>
+          <div class="divider"><span>♥</span></div>
+        </div>
+      </section>
+
+      <!-- ============ MOMENTS ============
+           EDIT: swap the years, titles, captions and photos below. -->
+      <section class="moments">
+        <h2 class="sr-only">The moments that made me sure.</h2>
+        <article class="moment" data-reveal>
+          <div class="moment__media">
+            <img src="../assets/photos/platform.jpg" alt="A hug on a train platform" loading="lazy" />
+          </div>
+          <div class="moment__body">
+            <p class="moment__year">2019 · The beginning</p>
+            <h3>Somewhere between hello and see you soon.</h3>
+            <p>
+              A crowded platform, a rushed goodbye, and the quiet thought that I wanted every
+              goodbye to be followed by a "see you soon."
+            </p>
+          </div>
+        </article>
+
+        <article class="moment" data-reveal>
+          <div class="moment__media">
+            <img src="../assets/photos/valley.jpg" alt="The two of us on a balcony overlooking a green valley" loading="lazy" />
+          </div>
+          <div class="moment__body">
+            <p class="moment__year">2020 · Our first adventure</p>
+            <h3>We packed too much and planned too little.</h3>
+            <p>
+              Somewhere up high, with the whole valley in front of us, I came home with a new
+              favourite person and a camera full of proof.
+            </p>
+          </div>
+        </article>
+
+        <article class="moment" data-reveal>
+          <div class="moment__media">
+            <img src="../assets/photos/birthday.jpg" alt="The two of us smiling behind a birthday cake" loading="lazy" />
+          </div>
+          <div class="moment__body">
+            <p class="moment__year">2021 · Ordinary magic</p>
+            <h3>The small days are my favourite ones.</h3>
+            <p>
+              Cake, candles, and the realisation that even an ordinary Tuesday feels like a
+              celebration when you're in the room.
+            </p>
+          </div>
+        </article>
+
+        <article class="moment" data-reveal>
+          <div class="moment__media">
+            <img src="../assets/photos/moraine.jpg" alt="The two of us beside a turquoise mountain lake" loading="lazy" />
+          </div>
+          <div class="moment__body">
+            <p class="moment__year">Today · Still my favourite person</p>
+            <h3>Thousands of photos later.</h3>
+            <p>
+              I'm still taking them, because I still can't quite believe you're real — and because
+              I want a very long time to keep trying to capture you.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ QUOTE BAND ============ -->
+      <section class="quote-band">
+        <img src="../assets/photos/beach.jpg" alt="The two of us walking along a beach at dusk" loading="lazy" />
+        <blockquote>
+          "You are my favourite hello and my hardest goodbye."
+          <cite>— every cheesy song, but especially me</cite>
+        </blockquote>
+      </section>
+
+      <!-- ============ GALLERY ============ -->
+      <section class="gallery">
+        <div class="wrap">
+          <p class="eyebrow">The little things</p>
+          <h2 class="section-title">A few of my favourite frames.</h2>
+          <div class="grid">
+            <figure>
+              <img src="../assets/photos/forest.jpg" alt="The two of us smiling in a forest" loading="lazy" data-lightbox />
+              <figcaption>the good light</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/photos/closeup.jpg" alt="A close, warm portrait of the two of us" loading="lazy" data-lightbox />
+              <figcaption>my favourite face</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/photos/trail.jpg" alt="The two of us on a mountain trail" loading="lazy" data-lightbox />
+              <figcaption>somewhere up high</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/photos/roses.jpg" alt="Red roses held in front of a window" loading="lazy" data-lightbox />
+              <figcaption>for no reason at all</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/photos/lights.jpg" alt="A silhouette in a tunnel of colourful lights" loading="lazy" data-lightbox />
+              <figcaption>that one night</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/photos/night.jpg" alt="The two of us at night" loading="lazy" data-lightbox />
+              <figcaption>late again</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ THE QUESTION ============ -->
+      <section class="ask" id="ask">
+        <div class="wrap narrow center">
+          <p class="eyebrow">And so, my love…</p>
+          <h2 class="ask__title">Will you<br /><em>marry me?</em></h2>
+          <p class="ask__sub">
+            I promise to keep choosing you — on the good days, the hard days, and all the ordinary
+            ones in between.
+          </p>
+          <div class="ask__actions">
+            <button class="btn btn--yes" type="button" data-celebrate>Yes, a thousand times</button>
+            <button
+              class="btn btn--no"
+              type="button"
+              data-no-mode="shrink"
+              data-no-lines="Are you sure?|Really sure?|Hmm…|That button is broken 😌"
+            >
+              No
+            </button>
+          </div>
+          <p class="ask__note" data-no-note>(There's really only one button that works.)</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with <span class="heart">♥</span> for you · Forever</p>
+    </footer>
+
+    <!-- ============ CELEBRATION ============ -->
+    <div
+      class="celebration"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="celebration-title"
+      data-confetti="#b4553f,#e9a48f,#b08d57,#f3d9c9,#8f3d2c"
+    >
+      <div class="celebration__card">
+        <p class="celebration__eyebrow">Best. Answer. Ever.</p>
+        <h2 id="celebration-title">She said yes.</h2>
+        <p>
+          You just made me the happiest person in the world. I can't wait to spend forever with you.
+        </p>
+        <div class="celebration__hearts" aria-hidden="true">♥ ♥ ♥</div>
+        <button class="btn btn--yes" type="button" data-replay>Keep celebrating</button>
+        <button class="celebration__close" type="button" data-close-celebration aria-label="Close">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <script src="../assets/js/proposal.js?v=2"></script>
+    <script src="../assets/js/pwa.js"></script>
+  </body>
+</html>
