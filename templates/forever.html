@@ -384,6 +384,24 @@
         background: radial-gradient(1200px 500px at 50% 0%, #f8e8dd 0%, transparent 62%),
           var(--ivory);
       }
+      .ask .eyebrow {
+        margin-bottom: 0;
+        font-size: clamp(1.35rem, 2.5vw, 2rem);
+        letter-spacing: 0.24em;
+      }
+      .ask__pause {
+        height: clamp(420px, 70vh, 900px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        color: var(--accent);
+        font-size: clamp(1.3rem, 2vw, 1.8rem);
+        line-height: 1;
+      }
+      .ask__pause span {
+        display: block;
+      }
       .ask__title {
         margin: 8px 0 28px;
         font-size: clamp(3.2rem, 11vw, 7.5rem);
@@ -837,6 +855,13 @@
       <section class="ask" id="ask">
         <div class="wrap narrow center">
           <p class="eyebrow">And so…</p>
+          <div class="ask__pause" aria-hidden="true">
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+          </div>
           <h2 class="ask__title">Will you<br /><em>marry me?</em></h2>
           <p class="ask__sub">
             I promise to keep choosing you — on the good days, the hard days, and all the ordinary
